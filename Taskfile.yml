@@ -1,0 +1,57 @@
+version: '3'
+
+vars:
+  BINARY_NAME: frpctl
+  BIN_DIR: bin
+  RENDER_DIR: .frpctl
+  FRP_REPO: fatedier/frp
+  FRP_VERSION: "0.52.3"
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  build:
+    desc: Build binary executable
+    cmds:
+      - mkdir -p {{.BIN_DIR}}
+      - go build -o {{.BIN_DIR}}/{{.BINARY_NAME}} ./cmd/frpctl
+    generates:
+      - "{{.BIN_DIR}}/{{.BINARY_NAME}}"
+
+  clean:
+    desc: Clean build artifacts
+    cmds:
+      - rm -rf {{.BIN_DIR}}/{{.BINARY_NAME}}
+      - rm -rf {{.RENDER_DIR}}/server
+      - rm -rf {{.RENDER_DIR}}/clients
+
+  install:
+    desc: Install binary to GOPATH/bin
+    cmds:
+      - go install ./cmd/frpctl
+
+  fmt:
+    desc: Format code
+    cmds:
+      - go fmt ./...
+
+  vet:
+    desc: Run static code analysis
+    cmds:
+      - go vet ./...
+
+  lint:
+    desc: Run code quality checks
+    deps: [fmt, vet]
+
+  test:
+    desc: Run tests
+    cmds:
+      - go test ./...
+
+  all:
+    desc: Format, check, and build
+    deps: [fmt, vet, build]

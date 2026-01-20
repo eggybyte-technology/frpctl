@@ -1,0 +1,10 @@
+bindPort = {{ .Frps.BindPort }}
+
+[auth]
+token = "{{ .Server.Token }}"
+
+[webServer]
+addr = "0.0.0.0"
+port = {{ .Frps.Dashboard.Port }}
+user = "{{ .Frps.Dashboard.User }}"
+password = "{{ .Frps.Dashboard.Password }}"

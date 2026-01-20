@@ -1,0 +1,12 @@
+[Unit]
+Description=FRP Client - {{ .Name }}
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/frpc -c /etc/frp/frpc-{{ .Name }}.toml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

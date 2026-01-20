@@ -1,0 +1,12 @@
+serverAddr = "{{ .Server.SSH.Host }}"
+serverPort = {{ .BindPort }}
+
+[auth]
+token = "{{ .Server.Token }}"
+
+[[proxies]]
+name = "traefik-https"
+type = "tcp"
+localIP = "{{ .Client.LocalTraefikHost }}"
+localPort = {{ .Client.LocalTraefikPort }}
+remotePort = {{ .DataPort }}

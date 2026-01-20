@@ -1,0 +1,34 @@
+frp_version: "0.66.0"
+# binary_deploy: "upload"  # "upload" (default) or "download"
+#   - upload: transfer binary from local machine (requires 'frpctl render' first)
+#   - download: download binary directly on remote machine from GitHub releases
+
+server:
+  token: "your-secret-token"
+  ssh:
+    host: "server.example.com"
+    user: "root"
+    port: 22
+    key_path: "~/.ssh/id_rsa"
+
+frps:
+  bind_port: 7000
+  data_port: 8443
+  dashboard:
+    port: 7500
+    user: "admin"
+    password: "dashboard-password"
+
+clients:
+  - name: "client1"
+    ssh:
+      host: "192.168.1.100"
+      user: "root"
+      port: 22
+      key_path: "~/.ssh/id_rsa"
+    domains:
+      - "*.internal.example.com"
+      - "*.api.example.com"
+    local_traefik_port: 443
+    local_traefik_host: "127.0.0.1"
+    # binary_deploy: "download"  # Optional: override global binary_deploy setting

@@ -1,0 +1,5 @@
+config.yaml
+secret.yaml
+.frpctl/
+bin/
+*.log
